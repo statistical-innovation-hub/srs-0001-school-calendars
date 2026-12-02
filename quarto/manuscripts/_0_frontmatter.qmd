@@ -1,0 +1,95 @@
+```{=latex}
+\thispagestyle{empty}
+
+\vspace*{\fill}
+
+{\sffamily\small
+
+% Publication series
+{\large\bfseries\color{stathubnavy}
+StatHub Research Series\par}
+
+\vspace{0.1cm}
+
+{\color{stathubgray}SRS-0001\par}
+
+\vspace{0.2cm}
+
+{\color{stathubturquoise}\rule{2cm}{2pt}}
+
+\vspace{0.5cm}
+
+% Manuscript title
+\textbf{School Calendars and Morning Air Quality
+in Monterrey, Mexico: A Within-Day Analysis
+of the School-Arrival Window}
+
+\vspace{0.4cm}
+
+% Authorship and affiliations
+\textbf{Authors}
+
+Patricio Flores Uribe\\
+Raul Gomez\\
+Blanca Rosa Ruiz Hernández
+
+\vspace{0.1cm}
+
+Tecnologico de Monterrey
+
+\vspace{0.4cm}
+
+% Publication information
+\textbf{Publication information}
+
+First edition: December 2026\\
+Version: 0.1.0
+
+\vspace{0.4cm}
+
+% Publisher
+\textbf{Publisher}
+
+Statistical Innovation Hub (StatHub)\\
+\url{https://github.com/statistical-innovation-hub}
+
+\vspace{0.4cm}
+
+% Copyright and distribution rights
+\textcopyright{} 2026 Patricio Flores Uribe,
+Raul Gomez and Blanca Rosa Ruiz Hernández.
+
+\vspace{0.2cm}
+
+All rights reserved.
+
+\vspace{0.2cm}
+
+This manuscript is made available through the
+StatHub Research Series under a non-exclusive
+distribution license granted by the authors.
+
+This version may differ from the final published
+version of record.
+
+% Recommended citation
+\textbf{Recommended citation}
+
+Flores Uribe, P., Gomez, R., and Ruiz Hernández, B. R.
+(2026).
+\textit{School Calendars and Morning Air Quality
+in Monterrey, Mexico: A Within-Day Analysis
+of the School-Arrival Window}.
+StatHub Research Series, SRS-0001.
+
+\vspace{0.4cm}
+
+% Electronic availability
+\textbf{Electronic availability}
+
+\url{https://github.com/statistical-innovation-hub/srs-0001-school-calendars}
+
+\par}
+
+\clearpage
+```

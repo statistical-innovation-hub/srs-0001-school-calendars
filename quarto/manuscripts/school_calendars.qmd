@@ -1,0 +1,123 @@
+---
+lang: en
+bibliography: referencias.bib
+format:
+   pdf:
+     documentclass: article
+     classoption: [twoside]
+     fontsize: 11pt
+     pdf-engine: pdflatex
+     number-sections: true
+     cite-method: natbib
+     biblio-style: unsrt
+     include-in-header: _header.tex
+     pdf-engine-opts:
+      - "-shell-escape"
+---
+\pagenumbering{gobble}
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Decorative elements
+\begin{tikzpicture}[remember picture,overlay]
+
+    % Top navy stripe
+    \fill[stathubnavy]
+        (current page.north west)
+        rectangle
+        ([yshift=-0.6cm]current page.north east);
+
+    % Top turquoise accent
+    \fill[stathubturquoise]
+        ([yshift=-0.6cm]current page.north west)
+        rectangle
+        ([yshift=-0.8cm]current page.north east);
+
+    % Bottom navy band
+    \fill[stathubnavy]
+        (current page.south west)
+        rectangle
+        ([yshift=1cm]current page.south east);
+
+    % Bottom royal blue accent
+    \fill[stathubblue]
+        ([xshift=-6cm]current page.south east)
+        rectangle
+        ([yshift=1cm]current page.south east);
+
+    % Bottom turquoise accent
+    \fill[stathubturquoise]
+        ([xshift=-2cm]current page.south east)
+        rectangle
+        ([yshift=1cm]current page.south east);
+
+\end{tikzpicture}
+
+% Official StatHub logo
+\begin{center}
+    \includesvg[height=5cm]{stathub}
+\end{center}
+
+\vspace{1.5cm}
+
+% Publication series
+\noindent
+{\sffamily\bfseries\color{stathubnavy}
+\fontsize{20}{24}\selectfont
+StatHub Research Series\par}
+
+\vspace{0.2cm}
+
+% Publication identifier
+\noindent
+{\sffamily\large\color{stathubgray}
+SRS-0001\par}
+
+\vspace{0.2cm}
+
+% Turquoise separator
+\noindent
+{\color{stathubturquoise}\rule{2cm}{3pt}}
+
+\vspace{0.2cm}
+
+% Manuscript title
+\noindent
+{\sffamily\bfseries\color{stathubnavy}
+\fontsize{20}{26}\selectfont
+\raggedright
+School Calendars and Morning Air Quality
+in Monterrey, Mexico: A Within-Day Analysis
+of the School-Arrival Window\par}
+
+\vspace{1cm}
+
+% Authors
+    {\sffamily\color{stathubgray}
+    \fontsize{14}{20}\selectfont
+    Patricio Flores Uribe\\
+    Raul Gomez\\
+    Blanca Rosa Ruiz Hernández\par}
+
+\vfill
+
+% Publication information
+\begin{flushright}
+    {\sffamily\color{stathubgray}
+    December 2026\par}
+\end{flushright}
+
+\vspace{-0.5cm}
+
+\end{titlepage}
+
+{{< include _0_frontmatter.qmd >}}
+
+\cleardoublepage
+
+\pagenumbering{arabic}
+
+\pagestyle{stathub}
+
+{{< include _1_content.qmd >}}

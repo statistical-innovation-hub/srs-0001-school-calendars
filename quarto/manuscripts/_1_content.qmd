@@ -1,0 +1,185 @@
+```{=latex}
+\thispagestyle{plain}
+\begin{center}
+{
+\Large\sffamily\bfseries
+School Calendars and Morning Air Quality in Monterrey, Mexico: A Within-Day Analysis of the School-Arrival Window
+\par
+}
+
+\end{center}
+```
+
+\begin{abstract}
+\unboldmath
+School calendars concentrate household mobility in a short morning window, but seasonal alignment and autocorrelated pollution series make school-term–vacation comparisons unreliable. We estimate the association between the official school calendar and morning pollutant concentrations in the Monterrey Metropolitan Area, Mexico, using hourly CO, NO$_2$, O$_3$, PM$_{10}$ and PM$_{2.5}$ from the complete official SIMA network (fifteen stations, 2023--2025). Direct comparisons of the 07:00--09:00 window between school-term and vacation dates show no jointly detectable difference once calendar month, weekday and monitoring zone are controlled and the weekly dependence of the errors is respected (joint Wald $p = 0.31$; a conventional independent-error covariance would report $p < 10^{-9}$). Within the day, the picture changes: a double difference contrasting the school-arrival window with a same-day 10:00--12:00 control window shows the morning CO gap widening by 4.6\% (95\% CI [1.5, 7.7]) during school terms, with statistical significance retained under both the wild cluster bootstrap ($p = 0.005$) and Romano--Wolf correction ($p = 0.021$). It is concentrated on weekdays and positive at all fifteen stations; its one-sided 95\% upper limit is 7.2\%, and equivalence tests rule out effects of 10\% or larger in absolute value for four of the five pollutants. The protocol provides a framework that can be adapted to cities with similar school commuting patterns, hourly monitoring data and well-documented school calendars.
+\end{abstract}
+
+keywords{environmental data science, traffic-related air pollution, school mobility, seasonal confounding, difference-in-differences}
+
+\section{Introduction}\label{sec:intro}
+
+The objective of this study is to quantify, and where the data do not support an effect to formally bound, the association between the official school calendar and morning air pollutant concentrations in the Monterrey Metropolitan Area (MMA), Mexico.
+
+The World Health Organization attributes about 4.2 million premature deaths in 2019 to outdoor air pollution \cite{who2021,who2024factsheet}. The MMA, a conurbation of more than five million inhabitants, is a persistent hotspot: over our 2023--2025 study period, network-mean PM$_{2.5}$ was 19.9~$\mu$g/m$^3$, roughly four times the WHO annual guideline, with a marked autumn--winter seasonality \cite{aguirrelopez2022,gonzalezsantiago2011,inecc2023}. Yet we are not aware of any study that quantifies the air-quality footprint of one of the city's largest \emph{recurring} coordinated mobility patterns, the school calendar.
+
+Among the pollutants considered here, carbon monoxide provides a relatively direct tracer of combustion-related traffic emissions in near-road settings: it is little transformed at the daily scale, and near-road networks consistently find it elevated next to traffic while particulate matter responds mostly to the urban background \cite{dewinter2018}. If the school calendar is associated with morning concentrations, we therefore expect the association in CO, at the arrival hour, on weekdays; NO$_2$ shares the vehicular origin but adds photochemistry and transport, ozone is expected to move in the \emph{opposite} direction in the morning (fresh NO consumes it), and particulate matter, dominated by regional background, is expected to barely respond.
+
+Most quantitative evidence on urban mobility and air quality comes from exceptional disruptions, such as COVID-19 lockdowns \cite{schiavo2023}. The school calendar itself has been used to measure school runs on traffic congestion \cite{sun2021schoolruns}, but we are not aware of a comparable estimate for air quality. School terms coincide with cooler months, while pollutant–meteorology relationships vary across seasons and locations; thus, class–vacation comparisons may confound calendar and meteorological effects, and autocorrelated daily series require dependence-robust inference \cite{malhotra2023, cameronmiller2015}. This paper makes two contributions. Empirically, we provide the first estimate of this association for a Latin American metropolis: on school-term days the CO concentration of the school-arrival hours (07:00--09:00) stands about 5\% higher above the level of the same mid-morning than it does on vacation days, while direct comparisons of the 07:00--09:00 window between school-term and vacation dates show no jointly detectable difference once calendar month, weekday and monitoring zone are controlled. Methodologically, we assemble an adaptable protocol for cities with monitoring data and documented school calendars.
+
+\section{Study Area and Data}\label{sec:data}
+
+The study uses the complete official monitoring network. SIMA (Sistema Integral de Monitoreo Ambiental), the air-quality monitoring network of Nuevo Le\'on, operates fifteen physical stations across the MMA, named by urban sector, each representing a radius of roughly 2--3~km according to the network's own characterization. We deliberately include \emph{all} fifteen stations rather than a subset selected for proximity to schools, for three reasons. First, basic-education campuses number in the thousands and spread throughout the urban fabric, so every station's radius contains many schools and a near-school subset would require an arbitrary cutoff and gain no control group. Second, it removes any site-selection discretion. Third, it permits a consistency check across the whole city (Section~\ref{sec:res-rob}). For the main analysis, the fifteen stations are consolidated into six monitoring zones according to their sector designation by averaging (Table~\ref{tab:zones}). Grouping reduces local noise and summarizes the common pattern of geographically close stations; the zone mean also loses far fewer hours, since a zone-hour is missing only when every monitor of the sector is (11.2\% of monitor-hours are missing, against 2.1\% of zone-hours). Same-zone daily correlations of 0.57--0.68 on average indicate that the monitors of a sector track the same air mass, and the station-level disaggregation of Section~\ref{sec:res-rob} checks that the consolidation does not drive the result.
+
+\begin{table}[!htb]
+\caption{Station-to-zone mapping (SIMA sector codes; locations and network context in \cite{simamapa}).}\label{tab:zones}
+\centering
+\footnotesize
+\begin{tabular}{llc}
+\toprule
+Monitoring zone & SIMA stations & Stations \\
+\midrule
+Center & CE & 1 \\
+Northeast & NE, NE2, NE3 & 3 \\
+Northwest & NO, NO2, NO3 & 3 \\
+North & NTE, NTE2 & 2 \\
+South/Southeast & SE, SE2, SE3, SUR & 4 \\
+Southwest & SO, SO2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We use hourly concentrations of CO, NO$_2$, O$_3$, PM$_{10}$ and PM$_{2.5}$ from 1 January 2023 to 31 December 2025, processed by a fully reproducible pipeline that starts at the hourly records SIMA provided for this study (the records remain SIMA's; code and derived results are in the companion repository). Overall missingness of the zone series is 2.1\% of zone-hours. Gaps are filled by two independent methods, and every result is computed under both: a hybrid seasonal-profile imputation (short gaps by temporal interpolation, longer gaps by the series' own month~$\times$~day-type~$\times$~hour climatology), and MIMA, a SAITS/CSDI-based deep-learning model developed for this network \cite{mima2025}, audited on artificially masked cells ($R^2 = 0.807$). Only 1.8\% of arrival-window day--zone cells are fully imputed, with at most two percentage points of difference between regimes within a season (Table~\ref{tab:census}).
+
+The school-term indicator is coded from the \emph{official} basic-education calendar of the Mexican Ministry of Public Education (SEP), as published in the Diario Oficial de la Federaci\'on for school years 2022--23 through 2025--26 \cite{sep2022,sep2023,sep2024,sep2025}: student return dates and the Easter, winter and summer breaks define the regime; the 21 official suspension days inside the terms are recorded but, like weekends, remain coded as school-term dates. Monthly teacher-council Fridays (no student attendance) are not flagged; both limitations most plausibly attenuate rather than inflate our estimates. The analysis panel contains $n = 6{,}576$ day--zone observations (884 school-term days and 212 vacation days per zone; Table~\ref{tab:census}).
+
+\begin{table}[!htb]
+\caption{Analysis sample: days by season, regime and weekday/weekend; fully imputed arrival-window cells by regime.}\label{tab:census}
+\centering
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Vacation days} & \multicolumn{2}{c}{School-term days} & \multicolumn{2}{c}{Fully imputed cells (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Season (months) & Weekday & Weekend & Weekday & Weekend & Vacation & School term \\
+\midrule
+Winter (DJF) & 43 & 15 & 152 & 61 & 0.9 & 2.3 \\
+Spring (MAM) & 30 & 6 & 167 & 73 & 0.3 & 1.9 \\
+Summer (JJA) & 82 & 36 & 114 & 44 & 1.1 & 2.9 \\
+Autumn (SON) & 0 & 0 & 195 & 78 & -- & 1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}\label{sec:methods}
+
+\subsection{Time windows and the within-day double difference}\label{sec:did}
+
+Mexican basic-education schools on the morning shift concentrate student arrival between 7:30 and 8:00, so the traffic of the school run lives in the 07:00--09:00 window, the \emph{arrival window}. By 10:00 the arrival traffic has ended, but the day has not changed: the 10:00--12:00 \emph{control window} shares the meteorology, season and city-wide events of the arrival window of the same day and zone. It is a pseudo-control: an approximation to the same morning without the arrival traffic, not an exact replica of it.
+
+For pollutant $j$, zone $s$ and date $t$, the within-day gap is
+\begin{equation}\label{eq:gap}
+\mathrm{gap}_{jst} \;=\; \log \bar{y}^{\,07\text{--}09}_{jst} \;-\; \log \bar{y}^{\,10\text{--}12}_{jst},
+\end{equation}
+where $\bar{y}^{\,07\text{--}09}_{jst}$ is the mean of the hourly concentrations of pollutant $j$ between 07:00 and 09:00 in zone $s$ on date $t$, and $\bar{y}^{\,10\text{--}12}_{jst}$ the corresponding mean between 10:00 and 12:00. The gap is modeled as
+\begin{equation}\label{eq:did}
+\mathrm{gap}_{jst} \;=\; \beta_j\,\mathrm{School}_t \;+\; \gamma_{js} \;+\; \delta_{j,m(t)} \;+\; \eta_{j,d(t)} \;+\; \varepsilon_{jst},
+\end{equation}
+where $\mathrm{School}_t$ equals one on school-term dates and zero on vacation dates, $\gamma_{js}$, $\delta_{j,m(t)}$ and $\eta_{j,d(t)}$ are zone, calendar-month and day-of-week fixed effects, and $\varepsilon_{jst}$ is the error term. Because Eq.~\eqref{eq:gap} subtracts two windows of the same day and zone, any multiplicative factor common to both (weather, season, site, day-specific events) drops out of the gap; what remains is the within-morning evolution, which the fixed effects absorb where it is systematic by month and weekday. Equation~\eqref{eq:did} is therefore the collapsed two-window form of a stacked specification with date$\times$zone fixed effects; $\beta_j$ corresponds to the arrival-window$\times$School interaction. Effects are reported as the percentage effect $\mathrm{PE} = (e^{\beta}-1)\times 100$, with confidence intervals transformed from those of $\beta$; every percentage in the tables and text below is a PE. The first difference is within each date--zone cell (Eq.~\ref{eq:gap}); the second compares school-term and vacation dates (Eq.~\eqref{eq:did}).
+
+\paragraph{Hypotheses and inference} For each of the five pollutants of Section~\ref{sec:data} we test $H_0\!: \beta_j = 0$ against $H_1\!: \beta_j \neq 0$, and jointly $H_0\!:\ \beta_{\text{CO}} = \beta_{\text{NO}_2} = \beta_{\text{O}_3} = \beta_{\text{PM}_{10}} = \beta_{\text{PM}_{2.5}} = 0$. The joint test is a Wald test: the five equations of \eqref{eq:did} share the same regressors, so they form a seemingly-unrelated system \cite{zellner1962} whose coefficients coincide with equation-by-equation least squares while the covariance $V_b$ of the five estimates $b$ is estimated jointly across equations, and $b'V_b^{-1}b$ is compared with a $\chi^2_5$ distribution. The covariance is clustered by year and ISO week (Monday-to-Sunday weeks, ISO 8601), which lets the errors of all observations within the same week, consecutive days and the six zones of the same day alike, be arbitrarily correlated \cite{bertrand2004,cameronmiller2015}; the panel contains 158 weekly clusters. A wild cluster bootstrap (Rademacher weights drawn by week, null imposed, 999 replications, p-values with the standard $+1$ finite-replication correction; \cite{cgm2008}) recomputes the p-values without relying on the asymptotic approximation, and the Romano--Wolf stepdown correction \cite{romanowolf2005} adjusts each pollutant's p-value for testing five at once. The design and inference rely on the following assumptions; each comes with a diagnostic that examines it and provides partial evidence, not a verification.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] The control window is a valid pseudo-control: the within-morning evolution of concentrations does not differ between school-term and vacation days beyond the arrival traffic itself. The simple difference of Section~\ref{sec:sur} re-estimated hour by hour examines this, but cannot show that 10:00--12:00 is a perfect control, since meteorology, traffic and chemistry all change during the morning.
+\item[(ii)] The school-term indicator is correctly measured. The official calendar supports the classification of the regime, not the effective attendance of every day: teacher-council Fridays are not flagged, and weekends and official suspension days inside the term are coded as school-term dates although they carry no student attendance, so they enter the pooled estimate directly (weekday-only estimates are therefore reported separately). Mismeasurement of this kind most plausibly attenuates the estimate.
+\item[(iii)] No spillover from the arrival window into the control window. For a relatively inert primary pollutant such as CO, and plausibly for PM, persistence into the control window would attenuate the contrast; this is not guaranteed for a secondary pollutant such as ozone, whose morning concentrations reflect both NO titration and sunlight-driven photochemical formation, so a spillover bias need not be toward zero for ozone.
+\item[(iv)] Residual dependence is at most weekly. Durbin--Watson statistics move from $\approx 1.1$ in day-level series to $\approx 1.6$ in gaps, so the within-day subtraction reduces first-order autocorrelation considerably without evidence that it eliminates it. Because DW only looks at consecutive residuals, we also examine the residual autocorrelation function (ACF) up to 21 lags: in the gaps it falls from 0.19 at lag 1 to 0.02 at lag 7 and stays within the $\pm 2/\sqrt{T}$ band of each zone's series ($T = 1096$ days, $\pm 0.06$) beyond one week for every pollutant, whereas day-level residuals keep 0.17 at lag 7. Weekly clustering covers the within-week dependence and the bootstrap improves the finite-sample accuracy of that inference; neither protects against dependence across weeks, which the ACF shows to be small.
+\end{enumerate}
+
+\subsection{Day-level contrasts}\label{sec:sur}
+
+We also estimate the association at the level a direct comparison would use: the log of the arrival-window concentration itself, regressed on the school indicator,
+\begin{equation}\label{eq:simple}
+\log \bar{y}^{\,07\text{--}09}_{jst} \;=\; \beta^{L}_j\,\mathrm{School}_t \;+\; \gamma^{L}_{js} \;+\; \delta^{L}_{j,m(t)} \;+\; \eta^{L}_{j,d(t)} \;+\; \varepsilon^{L}_{jst},
+\end{equation}
+where the superscript $L$ marks the parameters of this level equation (otherwise as in Eq.~\eqref{eq:did}); the system is tested jointly with the same hypothesis $H_0\!: \beta^{L}_{\text{CO}} = \cdots = \beta^{L}_{\text{PM}_{2.5}} = 0$. Unlike the gap coefficient $\beta_j$, $\beta^{L}_j$ measures the school-term--vacation change in 07:00--09:00 concentration itself: a simple difference. Two specifications of \eqref{eq:simple} are compared, unadjusted (no fixed effects) and adjusted (the same fixed effects). The identifying assumption here is stronger: conditional on the fixed effects, school terms must be uncorrelated with everything else that moves pollution.
+
+The day-level system also measures what temporal dependence costs. Each joint Wald test is computed twice: with the weekly-clustered covariance, and with the conventional covariance $\hat\Sigma \otimes (X'X)^{-1}$, which assumes independent errors. Because the hypothesis restricts a single coefficient per equation, the conventional Wald statistic is Hotelling's $T^2$, and for such rank-one hypotheses the four classical MANOVA statistics (Pillai, Wilks, Hotelling--Lawley, Roy) reduce to the same $F$ test.
+
+\subsection{Falsification, influence and sensitivity analyses}\label{sec:inference}
+
+\emph{Falsification and influence.} The calendar-based falsification test assigns a false school indicator by alternating even- and odd-numbered ISO weeks within a single regime (vacation-only or term-only) and re-estimates Eq.~\eqref{eq:did}. A non-null result within vacations would indicate unexplained residual temporal structure, without showing its source or influence on the school-term estimate. Therefore, the test is a limited diagnostic of alternating-week structure, not a comprehensive test of temporal confounding. Leave-one-zone-out re-estimates Eq.~\eqref{eq:did} six times, dropping one zone at a time, and reports the range of the estimates; it shows whether a single zone drives the result. \emph{Practical significance.} Equivalence tests (TOST; \cite{schuirmann1987}) ask whether effects as large as 10\% or 20\% can be ruled out: a reference size $\Delta$ is rejected when the 90\% two-sided interval of the PE lies within $\pm\Delta$. The one-sided 95\% upper confidence limit of the PE (UCL95), the upper end of that interval, is the largest widening the data cannot rule out; it is a bound on size, not a point estimate. \emph{Missing-data sensitivity.} Both imputations throughout; observed hours only at station level.
+
+\section{Results}\label{sec:results}
+
+\subsection{Main estimates: the morning CO widening}\label{sec:res-main}
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_diurnal_gap.pdf}
+\caption{Weekday diurnal cycles on school-term days (red) and vacation days (blue, the reference). Yellow band: arrival window 07:00--09:00; gray band: same-day control window 10:00--12:00; shaded area: term minus vacation at each hour.}\label{fig:diurnal}
+\end{figure}
+
+Figure~\ref{fig:diurnal} shows the mean diurnal cycle of each pollutant on school-term versus vacation weekdays (weekends excluded); differences below are term relative to vacation, the blue curve being the reference. For CO the difference is largest where the arrival traffic operates: +16.8\% in the arrival window (07:00--09:00), against +10.5\% in the control window (10:00--12:00) and +7.6\% in the pre-dawn hours (00:00--05:00). The descriptive counterpart of Eq.~\eqref{eq:did} is the ratio of the first two, $1.168/1.105 - 1 \approx 5.7\%$, which the regression with fixed effects turns into the 4.6\% of Table~\ref{tab:main}. NO$_2$ carries an all-hours background difference of 12--28\% (season and general activity) with a modest additional widening at arrival (19.5\% versus 14.2\%); PM$_{10}$ shows background separation only (13.4\% versus 13.8\%), PM$_{2.5}$ a raw widening (16.3\% versus 8.6\%) that the fixed effects of Table~\ref{tab:main} absorb; and O$_3$ shows none ($-1.1\%$ versus $-0.9\%$).
+
+The morning gap widens during school terms for CO by a PE of $+4.6\%$, with a 95\% confidence interval of $[1.5, 7.7]$ that excludes zero; the joint Wald test across the five-pollutant system rejects at $p = 2.1\times10^{-4}$. The wild-bootstrap p-value of 0.005 means that a test statistic at least as extreme as the observed one arose in only four of the 999 null replications, and after the Romano--Wolf correction CO's adjusted p-value is 0.021 and it alone survives. The size bounds support, rather than replace, this result: UCL95 is 7.2\% for CO, and TOST rejects absolute effects of 10\% or more for CO, NO$_2$, PM$_{10}$ and PM$_{2.5}$.
+
+\begin{table}[!htb]
+\caption{Within-day double-difference estimates of Eq.~\eqref{eq:did}, hybrid imputation. PE $= (e^{\beta_j}-1)\times100$; $p_{\text{boot}}$: wild cluster bootstrap ($B = 999$); $p_{\text{RW}}$: Romano--Wolf; UCL95: one-sided 95\% upper confidence limit; TOST 10\%: effect of $\pm10\%$ rejected. MIMA gives CO $+4.4\%$.}\label{tab:main}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrc}
+\toprule
+Pollutant & PE (\%) & 95\% CI & $p_{\text{boot}}$ & $p_{\text{RW}}$ & UCL95 (\%) & TOST 10\% \\
+\midrule
+CO & $+4.6$ & $[1.5,\ 7.7]$ & $0.005$ & $0.021$ & $7.2$ & yes \\
+NO$_2$ & $+1.0$ & $[-6.2,\ 8.7]$ & $0.834$ & $0.988$ & $7.5$ & yes \\
+O$_3$ & $-2.6$ & $[-12.7,\ 8.6]$ & $0.646$ & $0.979$ & $6.7$ & no \\
+PM$_{10}$ & $-0.5$ & $[-5.7,\ 4.9]$ & $0.853$ & $0.988$ & $4.0$ & yes \\
+PM$_{2.5}$ & $+0.5$ & $[-4.5,\ 5.8]$ & $0.850$ & $0.988$ & $4.9$ & yes \\
+\midrule
+Joint & \multicolumn{6}{l}{Wald $p{=}2.1\times10^{-4}$; wild bootstrap $p{=}0.005$; TOST $\pm20\%$ rejected for all five.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Timing, weekly, spatial and seasonal patterns}\label{sec:res-rob}
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_stations.pdf}
+\caption{Eq.~\eqref{eq:did} estimated at each of the fifteen SIMA stations (CO, observed hours only): PE with 95\% CI; filled markers, interval excludes zero. Dashed line and band: the fifteen stations pooled ($+4.7\%$, 95\% CI [1.1, 8.4]). Stations grouped by the zones of Table~\ref{tab:zones}.}\label{fig:stations}
+\end{figure}
+
+The association shows the patterns expected from morning school traffic. \emph{Timing:} unlike the raw differences of Fig.~\ref{fig:diurnal}, the simple difference of Eq.~\eqref{eq:simple} estimated separately for each hour of the day on weekdays (the log concentration at hour $h$ regressed on the school indicator with the same fixed effects; not the double difference) is near zero through the night (00:00--05:00 and 21:00--23:00), rises to its maximum at 08:00, and decays through the day; no single hour is individually significant, but the shape is consistent with assumption (i). \emph{Weekly rhythm:} the effect is concentrated on weekdays ($+5.5\%$, $p = 0.003$) and absent on weekends ($+1.4\%$), with the weekday--weekend triple difference at $p = 0.133$. \emph{Space:} at the fifteen physical stations (observed hours only) the CO estimate is positive at all fifteen, four individually significant, and pools to $+4.7\%$ ($p = 0.011$; Fig.~\ref{fig:stations}), essentially the six-zone estimate of Table~\ref{tab:main}, with the wider interval expected from station-level noise ($[1.1, 8.4]$ against $[1.5, 7.7]$). \emph{Seasons:} within-season estimates with month fixed effects place the widening most clearly in spring ($+7.2\%$, $p = 0.011$); winter gives $+2.5\%$ ($p = 0.248$) and summer gives $+5.2\%$ ($p = 0.117$) (autumn has no vacation days).
+
+At the day level, by contrast, direct comparisons of the 07:00--09:00 window show no jointly detectable difference once calendar month, weekday and monitoring zone are controlled: the unadjusted contrast rejects ($p = 0.025$) because it inherits the seasonal cycle, school terms covering all of autumn, which has no vacation days, and most of winter, whereas the adjusted system with zone, month and weekday fixed effects does not ($p = 0.31$; CO $+7.2\%$, 95\% CI $[-4.6, 20.3]$). The same two Wald tests with the conventional independent-error covariance report $p < 10^{-41}$ and $p < 10^{-9}$, a gap of many orders of magnitude, the cost of ignoring temporal dependence. The calendar-based falsification test gives, under the false indicator, a CO PE of $+1.1\%$ $[-1.1, 3.3]$ within school terms (joint $p = 0.506$) but $-3.9\%$ $[-7.0, -0.7]$ within vacations (joint $p = 0.046$, 35 weeks): the non-null vacation result warns of possible residual temporal structure; pooling Christmas, Easter and summer may contribute, but this diagnostic cannot identify the mechanism or exclude residual confounding. Dropping each zone in turn, the CO PE ranges from 3.9\% to 5.1\% with every interval excluding zero (joint $p \leq 0.007$), so no single zone drives the association, although a shock common to all zones would not be detected this way. The influence check supports spatial stability, while the vacation falsification cautions against school-specific attribution.
+
+Two caveats bound the interpretation. First, the joint weekend system is borderline ($p = 0.052$) even though CO itself is flat on weekends ($+1.4\%$), a hint that school terms also proxy for broader activity rhythms beyond schooling. Second, spring vacations (Easter) shut down city-wide activity, not only schools. Both point the same way: the regressor is the school \emph{calendar}, which moves correlated morning mobility along with the school run, hence "school-term morning association" rather than an attribution to school trips alone.
+
+\section{Discussion}\label{sec:discussion}
+
+The interpretive case rests on convergence. Near-road networks find CO elevated next to roadways while particulate matter tracks the urban background \cite{dewinter2018}, and that external pattern matches ours: a morning CO association with silent particulates, peaking at the arrival hour, weaker on weekends, and with the same sign at all fifteen monitors. Together these patterns are consistent with recurrent morning vehicle emissions organized around the school calendar. Our network-wide particulate estimates do not exclude local peaks: classroom PM$_{10}$ rose during occupancy in Portugal \cite{garcia2025}, while roadside PM peaked in the morning in Thailand \cite{pukklin2024}.
+
+The size has a qualitative benchmark rather than a directly comparable estimate: during the COVID-19 lockdown in this same city, with most activity suppressed and schools closed, daily CO levels fell by 9.8\% and NO$_2$ by 14.9\% relative to the same weeks of 2017--2019 \cite{schiavo2023}, a change in daily levels rather than in the within-day gap. The school calendar on ordinary days is one component of that mobility, so a single-digit CO effect confined to the arrival window is the expected order of magnitude; the equivalence tests add that within-day effects of 10\% or more in absolute value can be ruled out for four of the five pollutants.
+
+The school calendar provide recurrent variation that may be evaluated in cities with compatible monitoring data and sufficiently synchronized school schedules. Two lessons follow: treating autocorrelated days as independent observations manufactures precision (Section~\ref{sec:res-rob}; \cite{cameronmiller2015}), and the school indicator must be the official calendar, dated from primary sources.
+
+Without traffic counts we cannot separate school trips from the correlated morning mobility of the same households, as the weekend pattern shows; six zones limit spatial inference, and a school-density contrast across stations awaits georeferenced school locations; and teacher-council Fridays are unflagged (most plausibly attenuating).
+
+Applying the protocol elsewhere requires local calendars and arrival/control windows reflecting school--work overlap and travel modes (walking, public transport or cars). Pollutant--weather correlations in Delhi varied with the variables controlled \cite{malhotra2023}; effect sizes therefore need local estimation.
+
+For urban management, the margin is not small in exposure terms: children arrive at school exactly when the morning peak forms. The traffic side of the same phenomenon has been measured in Beijing, where school runs raise the probability of road congestion by 4.5 percentage points, more in the morning, and staggered school hours and school buses reduce it \cite{sun2021schoolruns}; our morning CO widening is its air-quality counterpart. Staggered entry times, collective school transport and anti-idling campaigns at school gates, which cut idling time by 37\% at one elementary school \cite{mendoza2022idling}, act on this channel; our estimates size the margin they would operate on, within the air-quality agendas of SDG~3 (good health and well-being) and SDG~11 (sustainable cities and communities; \cite{globalgoals}).
+
+\section{Conclusions}\label{sec:conclusions}
+
+Does the school calendar leave a mark on Monterrey's morning air? Between days, no: once calendar month, weekday and monitoring zone are controlled and the weekly dependence of the errors is respected, direct comparisons of the 07:00--09:00 window between school-term and vacation dates are statistically indistinguishable from zero ($p = 0.31$). Within the day, yes, and where morning traffic would place it: the 07:00--09:00 CO gap over a same-day control window widens by 4.6\% (95\% CI [1.5, 7.7]) during school terms, survives bootstrap and multiplicity correction, is concentrated on weekdays and appears at all fifteen stations, and its UCL95 of 7.2\% bounds its size. Beyond the estimate, the study offers a protocol that other monitored cities can adapt to their own school schedules and commuting patterns, and gives school-mobility management a concrete target at the hour when children are most exposed.
+
+
+
+\section{Data and code availability}
+The hourly monitoring data were provided by SIMA for this study on the condition that they are not redistributed; they are available from SIMA on request. The Python code that reproduces every analysis and result, the official school calendar and all derived results are available at \url{https://github.com/PatoFloresU/monterrey-school-calendar-air-quality} \cite{floresuribe2026repo}, version v1.0.0.
+
+\section{Acknowledgments}
+We thank Armandina Valdez Cavazos, Gerardo Argull\'in Garc\'ia and Jos\'e Heriberto V\'elez Garza of the Agencia de la Calidad del Aire de Nuevo Le\'on for providing the official monitoring data, and the authors of the MIMA imputation model, Emilio G\'omez, Marcelo S\'anchez, Jes\'us Medina, Luis Montibeller and Santiago P\'erez, for sharing their model and materials \cite{mima2025}. We also thank Viviana Carrizales Luna, Ana Sofia Ibarra Ponce, Iker Alvarez Bandr\'es, Karen Aylen Estrada Ceferino, Ana Laura Reyes Alvarez and Mar\'ia Fernanda Montoya L\'opez for helpful discussions.
+
+\section{Declaration on the use of AI tools}
+During the preparation of this work, the authors used the AI-assisted tool Claude Opus 5 (Anthropic) to improve the readability and language of the manuscript and to support methodological and code review. All AI-assisted outputs were reviewed and verified by the authors, who take full responsibility for the content of the manuscript.
