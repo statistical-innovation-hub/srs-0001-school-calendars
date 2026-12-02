@@ -1,0 +1,12 @@
+{
+  "MANOVA": {
+    "pillai": 0.012,
+    "F": 13.23,
+    "p": 7.825070206904836e-13
+  },
+  "PERMANOVA_restringida": {
+    "pseudoF": 11.19,
+    "p_perm": 0.687,
+    "n_perm": 999
+  }
+}

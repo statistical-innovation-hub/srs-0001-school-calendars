@@ -1,6 +1,7 @@
 # Quarto internal files
 .quarto/
 .quarto_ipynb/
+*.quarto_ipynb
 
 # LaTeX auxiliary files
 *.aux
@@ -21,3 +22,39 @@
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments and environment files
+venv/
+.env
+
+# Build and distribution files
+build/
+dist/
+*.egg-info/
+
+# Private experimental files
+private_experiments
+
+# IDE/editor files
+.vscode/
+.idea/
+.Rproj.user/
+
+# JupyterLab / Jupyter Desktop UI state
+.jupyter/
+.ipynb_checkpoints/
+.jupyter_ystore.db
+
+# R local files
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+# Generated outputs
+output/

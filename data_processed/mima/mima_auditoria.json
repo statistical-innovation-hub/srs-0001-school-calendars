@@ -1,0 +1,25 @@
+{
+  "saits": {
+    "tag": "SAITS",
+    "n_celdas_evaluadas": 105041,
+    "MAE": 6.6589,
+    "RMSE": 13.0937,
+    "MRE_pct": 32.75,
+    "R2": 0.7954,
+    "Pearson": 0.8923,
+    "viol_fisica_PM_pct": 0.16,
+    "quimica_NO2_O3_corr": -0.2888
+  },
+  "saits_csdi_ens10": {
+    "tag": "SAITS+CSDI(ens10)",
+    "n_celdas_evaluadas": 105041,
+    "MAE": 6.6626,
+    "RMSE": 13.0922,
+    "MRE_pct": 32.89,
+    "R2": 0.7955,
+    "Pearson": 0.8924,
+    "viol_fisica_PM_pct": 0.15,
+    "quimica_NO2_O3_corr": -0.2886
+  },
+  "nota": "CSDI como está codificado es un no-op efectivo (métricas idénticas); imputación final = SAITS determinista."
+}
