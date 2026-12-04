@@ -17,12 +17,10 @@ StatHub Research Series\par}
 
 {\color{stathubturquoise}\rule{2cm}{2pt}}
 
-\vspace{0.5cm}
+\vspace{0.4cm}
 
 % Manuscript title
-\textbf{School Calendars and Morning Air Quality
-in Monterrey, Mexico: A Within-Day Analysis
-of the School-Arrival Window}
+\textbf{School Calendars and Morning Air Quality in Monterrey, Mexico: A Within-Day Analysis of the School-Arrival Window}
 
 \vspace{0.4cm}
 
@@ -37,7 +35,7 @@ Blanca Rosa Ruiz Hernández
 
 Tecnologico de Monterrey
 
-\vspace{0.4cm}
+\vspace{0.3cm}
 
 % Publication information
 \textbf{Publication information}
@@ -45,7 +43,7 @@ Tecnologico de Monterrey
 First edition: December 2026\\
 Version: 0.1.0
 
-\vspace{0.4cm}
+\vspace{0.3cm}
 
 % Publisher
 \textbf{Publisher}
@@ -53,7 +51,28 @@ Version: 0.1.0
 Statistical Innovation Hub (StatHub)\\
 \url{https://github.com/statistical-innovation-hub}
 
-\vspace{0.4cm}
+\vspace{0.3cm}
+
+% Electronic availability
+\textbf{Electronic availability}
+
+\url{https://github.com/statistical-innovation-hub/srs-0001-school-calendars}
+
+\vspace{0.3cm}
+
+% Recommended citation
+\textbf{Recommended citation}
+
+Flores Uribe, P., Gomez, R., and Ruiz Hernández, B. R. (2026). \textit{School Calendars and Morning Air Quality in Monterrey, Mexico: A Within-Day Analysis of the School-Arrival Window}. StatHub Research Series, SRS-0001.
+
+\vspace{0.3cm}
+
+% Manuscript status
+\textbf{Manuscript status}\par
+
+This preprint was accepted for publication and presented at the \href{https://www.acesd.org/}{11th Asia Conference on Environment and Sustainable Development (ACESD 2026)}, held in Tokyo, Japan, November 6--9, 2026.\par
+
+\vspace{0.6cm}
 
 % Copyright and distribution rights
 \textcopyright{} 2026 Patricio Flores Uribe,
@@ -65,29 +84,7 @@ All rights reserved.
 
 \vspace{0.2cm}
 
-This manuscript is made available through the
-StatHub Research Series under a non-exclusive
-distribution license granted by the authors.
-
-This version may differ from the final published
-version of record.
-
-% Recommended citation
-\textbf{Recommended citation}
-
-Flores Uribe, P., Gomez, R., and Ruiz Hernández, B. R.
-(2026).
-\textit{School Calendars and Morning Air Quality
-in Monterrey, Mexico: A Within-Day Analysis
-of the School-Arrival Window}.
-StatHub Research Series, SRS-0001.
-
-\vspace{0.4cm}
-
-% Electronic availability
-\textbf{Electronic availability}
-
-\url{https://github.com/statistical-innovation-hub/srs-0001-school-calendars}
+This manuscript is made available through the StatHub Research Series under a non-exclusive distribution license granted by the authors.
 
 \par}
 
