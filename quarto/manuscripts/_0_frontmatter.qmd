@@ -68,9 +68,13 @@ Flores Uribe, P., Gomez, R., and Ruiz Hernández, B. R. (2026). \textit{School C
 \vspace{0.3cm}
 
 % Manuscript status
-\textbf{Manuscript status}\par
+\textbf{Manuscript status: Accepted}\par
 
 This preprint was accepted for publication and presented at the \href{https://www.acesd.org/}{11th Asia Conference on Environment and Sustainable Development (ACESD 2026)}, held in Tokyo, Japan, November 6--9, 2026.\par
+
+\vspace{0.1cm}
+
+The official published version is not yet available.
 
 \vspace{0.6cm}
 
