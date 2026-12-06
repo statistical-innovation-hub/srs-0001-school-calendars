@@ -1,6 +1,6 @@
 # School Calendars and Morning Air Quality in the Monterrey Metropolitan Area
 
-Analysis code and results for the article *School Calendars and Morning Air Quality in Monterrey, Mexico: A Within-Day Analysis of the School-Arrival Window* (Flores Uribe, Gómez Muñoz and Ruiz Hernández, ACESD 2026). The revised submission corresponds to **v1.0.1**, which corrects two secondary inference procedures and provides English notebook documentation. The original submission remains available as **v1.0.0**.
+This repository brings together the existing working research repository and the paper it supports: *School Calendars and Morning Air Quality in Monterrey, Mexico: A Within-Day Analysis of the School-Arrival Window* (Flores Uribe, Gómez Muñoz and Ruiz Hernández, ACESD 2026). **Version 1.0.0** is the initial collection of these materials in this repository. It includes the analysis notebooks and derived results, the [paper PDF](docs/manuscripts/school_calendars.pdf), and its [Quarto sources](quarto/manuscripts/school_calendars.qmd). See [CHANGELOG.md](CHANGELOG.md) for the release record.
 
 Summary
 -------
@@ -60,7 +60,9 @@ Python 3.11 or later with pandas, numpy, matplotlib, seaborn, scipy, statsmodels
 
 Citation
 --------
-Flores Uribe, P. (2026). *Monterrey school calendars and morning air quality: analysis code and results* (Version 1.0.1) [Computer software]. GitHub. https://github.com/PatoFloresU/monterrey-school-calendar-air-quality
+Flores Uribe, P. (2026). *Monterrey school calendars and morning air quality: analysis code and results* (Version 1.0.0) [Computer software]. GitHub. https://github.com/statistical-innovation-hub/srs-0001-school-calendars
+
+The working research materials were collected from [the original research repository](https://github.com/PatoFloresU/monterrey-school-calendar-air-quality), whose imported metadata identified version 1.0.1. This repository has its own release numbering, beginning at 1.0.0.
 
 A `CITATION.cff` file is included so that GitHub's "Cite this repository" button produces the same reference.
 
