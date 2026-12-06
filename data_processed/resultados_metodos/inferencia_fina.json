@@ -2,110 +2,90 @@
   "M1_SUR_hibrido": {
     "wild_bootstrap": {
       "B": 999,
-      "G_clusters": 132,
-      "p_conjunto": 0.721,
+      "G_clusters": 158,
+      "p_conjunto": 0.442,
       "por_var": {
         "CO": {
-          "pct": 5.94,
-          "p_boot": 0.402
+          "pct": 7.16,
+          "p_boot": 0.257
         },
         "NO2": {
-          "pct": 6.72,
-          "p_boot": 0.223
+          "pct": 9.82,
+          "p_boot": 0.059
         },
         "O3": {
-          "pct": -7.83,
-          "p_boot": 0.369
+          "pct": -7.71,
+          "p_boot": 0.288
         },
         "PM10": {
-          "pct": 4.35,
-          "p_boot": 0.566
+          "pct": 5.78,
+          "p_boot": 0.428
         },
         "PM2.5": {
-          "pct": -0.0,
-          "p_boot": 0.999
+          "pct": 1.29,
+          "p_boot": 0.83
         }
       }
     },
     "romano_wolf": {
-      "CO": 0.796,
-      "NO2": 0.665,
-      "O3": 0.796,
-      "PM10": 0.796,
-      "PM2.5": 0.999
+      "CO": 0.668,
+      "NO2": 0.253,
+      "O3": 0.668,
+      "PM10": 0.668,
+      "PM2.5": 0.83
     },
     "equivalencia": {
       "CO": {
-        "cota_sup_95_pct": 18.2,
+        "cota_sup_95_pct": 18.1,
         "tost": {
-          "informe_original": {
-            "delta_pct": 4.4,
-            "p_equivalencia": 0.5875,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2857,
+            "p_equivalencia": 0.3293,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0303,
+            "p_equivalencia": 0.0278,
             "rechaza_ese_tamano": true
           }
         }
       },
       "NO2": {
-        "cota_sup_95_pct": 15.8,
+        "cota_sup_95_pct": 18.8,
         "tost": {
-          "informe_original": {
-            "delta_pct": 30.8,
-            "p_equivalencia": 0.0,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2718,
+            "p_equivalencia": 0.4866,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0093,
+            "p_equivalencia": 0.0315,
             "rechaza_ese_tamano": true
           }
         }
       },
       "O3": {
-        "cota_sup_95_pct": 24.2,
+        "cota_sup_95_pct": 3.6,
         "tost": {
-          "informe_original": {
-            "delta_pct": 9.7,
-            "p_equivalencia": 0.4467,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.4336,
+            "p_equivalencia": 0.3607,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.1103,
-            "rechaza_ese_tamano": false
+            "p_equivalencia": 0.0213,
+            "rechaza_ese_tamano": true
           }
         }
       },
       "PM10": {
-        "cota_sup_95_pct": 17.8,
+        "cota_sup_95_pct": 18.0,
         "tost": {
-          "informe_original": {
-            "delta_pct": 11.5,
-            "p_equivalencia": 0.1845,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2373,
+            "p_equivalencia": 0.2785,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
@@ -116,21 +96,16 @@
         }
       },
       "PM2.5": {
-        "cota_sup_95_pct": 11.2,
+        "cota_sup_95_pct": 10.7,
         "tost": {
-          "informe_original": {
-            "delta_pct": 8.7,
-            "p_equivalencia": 0.0989,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0706,
+            "p_equivalencia": 0.0627,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0024,
+            "p_equivalencia": 0.0008,
             "rechaza_ese_tamano": true
           }
         }
@@ -140,50 +115,45 @@
   "M2_franjas_hibrido": {
     "wild_bootstrap": {
       "B": 999,
-      "G_clusters": 132,
-      "p_conjunto": 0.009,
+      "G_clusters": 158,
+      "p_conjunto": 0.005,
       "por_var": {
         "CO": {
-          "pct": 5.01,
-          "p_boot": 0.007
+          "pct": 4.56,
+          "p_boot": 0.005
         },
         "NO2": {
-          "pct": 1.07,
-          "p_boot": 0.816
+          "pct": 1.02,
+          "p_boot": 0.834
         },
         "O3": {
-          "pct": -5.97,
-          "p_boot": 0.357
+          "pct": -2.61,
+          "p_boot": 0.646
         },
         "PM10": {
-          "pct": -1.7,
-          "p_boot": 0.579
+          "pct": -0.54,
+          "p_boot": 0.853
         },
         "PM2.5": {
-          "pct": -0.43,
-          "p_boot": 0.887
+          "pct": 0.52,
+          "p_boot": 0.85
         }
       }
     },
     "romano_wolf": {
-      "CO": 0.036,
-      "NO2": 0.968,
-      "O3": 0.795,
-      "PM10": 0.904,
-      "PM2.5": 0.968
+      "CO": 0.021,
+      "NO2": 0.988,
+      "O3": 0.979,
+      "PM10": 0.988,
+      "PM2.5": 0.988
     },
     "equivalencia": {
       "CO": {
-        "cota_sup_95_pct": 8.0,
+        "cota_sup_95_pct": 7.2,
         "tost": {
-          "informe_original": {
-            "delta_pct": 4.4,
-            "p_equivalencia": 0.6326,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0033,
+            "p_equivalencia": 0.0004,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -194,16 +164,11 @@
         }
       },
       "NO2": {
-        "cota_sup_95_pct": 8.4,
+        "cota_sup_95_pct": 7.5,
         "tost": {
-          "informe_original": {
-            "delta_pct": 30.8,
-            "p_equivalencia": 0.0,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0233,
+            "p_equivalencia": 0.0117,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -214,36 +179,26 @@
         }
       },
       "O3": {
-        "cota_sup_95_pct": 18.1,
+        "cota_sup_95_pct": 6.7,
         "tost": {
-          "informe_original": {
-            "delta_pct": 9.7,
-            "p_equivalencia": 0.3127,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2976,
+            "p_equivalencia": 0.078,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0285,
+            "p_equivalencia": 0.0002,
             "rechaza_ese_tamano": true
           }
         }
       },
       "PM10": {
-        "cota_sup_95_pct": 7.0,
+        "cota_sup_95_pct": 4.0,
         "tost": {
-          "informe_original": {
-            "delta_pct": 11.5,
-            "p_equivalencia": 0.0013,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0052,
+            "p_equivalencia": 0.0001,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -254,16 +209,11 @@
         }
       },
       "PM2.5": {
-        "cota_sup_95_pct": 5.6,
+        "cota_sup_95_pct": 4.9,
         "tost": {
-          "informe_original": {
-            "delta_pct": 8.7,
-            "p_equivalencia": 0.0046,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0014,
+            "p_equivalencia": 0.0002,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -278,135 +228,110 @@
   "M1_SUR_MIMA": {
     "wild_bootstrap": {
       "B": 999,
-      "G_clusters": 132,
-      "p_conjunto": 0.745,
+      "G_clusters": 158,
+      "p_conjunto": 0.477,
       "por_var": {
         "CO": {
-          "pct": 5.95,
-          "p_boot": 0.4
+          "pct": 6.78,
+          "p_boot": 0.288
         },
         "NO2": {
-          "pct": 6.65,
-          "p_boot": 0.227
+          "pct": 9.68,
+          "p_boot": 0.062
         },
         "O3": {
-          "pct": -6.4,
-          "p_boot": 0.444
+          "pct": -6.96,
+          "p_boot": 0.329
         },
         "PM10": {
-          "pct": 4.34,
-          "p_boot": 0.568
+          "pct": 5.83,
+          "p_boot": 0.422
         },
         "PM2.5": {
-          "pct": -0.97,
-          "p_boot": 0.878
+          "pct": 1.17,
+          "p_boot": 0.851
         }
       }
     },
     "romano_wolf": {
-      "CO": 0.859,
-      "NO2": 0.671,
-      "O3": 0.859,
-      "PM10": 0.859,
-      "PM2.5": 0.878
+      "CO": 0.707,
+      "NO2": 0.266,
+      "O3": 0.707,
+      "PM10": 0.707,
+      "PM2.5": 0.851
     },
     "equivalencia": {
       "CO": {
-        "cota_sup_95_pct": 18.2,
+        "cota_sup_95_pct": 17.8,
         "tost": {
-          "informe_original": {
-            "delta_pct": 4.4,
-            "p_equivalencia": 0.5877,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2861,
+            "p_equivalencia": 0.309,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0305,
+            "p_equivalencia": 0.0251,
             "rechaza_ese_tamano": true
           }
         }
       },
       "NO2": {
-        "cota_sup_95_pct": 15.8,
+        "cota_sup_95_pct": 18.7,
         "tost": {
-          "informe_original": {
-            "delta_pct": 30.8,
-            "p_equivalencia": 0.0,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2676,
+            "p_equivalencia": 0.4759,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.009,
+            "p_equivalencia": 0.03,
             "rechaza_ese_tamano": true
           }
         }
       },
       "O3": {
-        "cota_sup_95_pct": 21.7,
+        "cota_sup_95_pct": 4.2,
         "tost": {
-          "informe_original": {
-            "delta_pct": 9.7,
-            "p_equivalencia": 0.3694,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.3565,
+            "p_equivalencia": 0.315,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0714,
-            "rechaza_ese_tamano": false
+            "p_equivalencia": 0.0142,
+            "rechaza_ese_tamano": true
           }
         }
       },
       "PM10": {
-        "cota_sup_95_pct": 17.8,
+        "cota_sup_95_pct": 18.1,
         "tost": {
-          "informe_original": {
-            "delta_pct": 11.5,
-            "p_equivalencia": 0.1834,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2363,
+            "p_equivalencia": 0.2807,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0287,
+            "p_equivalencia": 0.0294,
             "rechaza_ese_tamano": true
           }
         }
       },
       "PM2.5": {
-        "cota_sup_95_pct": 12.7,
+        "cota_sup_95_pct": 10.8,
         "tost": {
-          "informe_original": {
-            "delta_pct": 8.7,
-            "p_equivalencia": 0.1343,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0994,
+            "p_equivalencia": 0.0656,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0048,
+            "p_equivalencia": 0.001,
             "rechaza_ese_tamano": true
           }
         }
@@ -416,50 +341,45 @@
   "M2_franjas_MIMA": {
     "wild_bootstrap": {
       "B": 999,
-      "G_clusters": 132,
-      "p_conjunto": 0.012,
+      "G_clusters": 158,
+      "p_conjunto": 0.008,
       "por_var": {
         "CO": {
-          "pct": 4.91,
-          "p_boot": 0.011
+          "pct": 4.37,
+          "p_boot": 0.009
         },
         "NO2": {
-          "pct": 0.77,
-          "p_boot": 0.871
+          "pct": 0.76,
+          "p_boot": 0.885
         },
         "O3": {
-          "pct": -4.88,
-          "p_boot": 0.438
+          "pct": -2.11,
+          "p_boot": 0.708
         },
         "PM10": {
-          "pct": -1.94,
-          "p_boot": 0.513
+          "pct": -0.7,
+          "p_boot": 0.809
         },
         "PM2.5": {
-          "pct": -0.12,
-          "p_boot": 0.967
+          "pct": 1.29,
+          "p_boot": 0.656
         }
       }
     },
     "romano_wolf": {
-      "CO": 0.043,
-      "NO2": 0.988,
-      "O3": 0.867,
-      "PM10": 0.867,
-      "PM2.5": 0.988
+      "CO": 0.029,
+      "NO2": 0.983,
+      "O3": 0.983,
+      "PM10": 0.983,
+      "PM2.5": 0.983
     },
     "equivalencia": {
       "CO": {
-        "cota_sup_95_pct": 7.9,
+        "cota_sup_95_pct": 7.0,
         "tost": {
-          "informe_original": {
-            "delta_pct": 4.4,
-            "p_equivalencia": 0.6105,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.003,
+            "p_equivalencia": 0.0003,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -470,16 +390,11 @@
         }
       },
       "NO2": {
-        "cota_sup_95_pct": 8.3,
+        "cota_sup_95_pct": 7.3,
         "tost": {
-          "informe_original": {
-            "delta_pct": 30.8,
-            "p_equivalencia": 0.0,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0226,
+            "p_equivalencia": 0.0112,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -490,36 +405,26 @@
         }
       },
       "O3": {
-        "cota_sup_95_pct": 16.3,
+        "cota_sup_95_pct": 7.2,
         "tost": {
-          "informe_original": {
-            "delta_pct": 9.7,
-            "p_equivalencia": 0.2449,
-            "rechaza_ese_tamano": false
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.2312,
+            "p_equivalencia": 0.0636,
             "rechaza_ese_tamano": false
           },
           "ref_20pct": {
             "delta_pct": 20.0,
-            "p_equivalencia": 0.0159,
+            "p_equivalencia": 0.0001,
             "rechaza_ese_tamano": true
           }
         }
       },
       "PM10": {
-        "cota_sup_95_pct": 7.2,
+        "cota_sup_95_pct": 3.8,
         "tost": {
-          "informe_original": {
-            "delta_pct": 11.5,
-            "p_equivalencia": 0.0017,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0065,
+            "p_equivalencia": 0.0001,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {
@@ -530,16 +435,11 @@
         }
       },
       "PM2.5": {
-        "cota_sup_95_pct": 5.5,
+        "cota_sup_95_pct": 6.0,
         "tost": {
-          "informe_original": {
-            "delta_pct": 8.7,
-            "p_equivalencia": 0.0051,
-            "rechaza_ese_tamano": true
-          },
           "ref_10pct": {
             "delta_pct": 10.0,
-            "p_equivalencia": 0.0016,
+            "p_equivalencia": 0.0013,
             "rechaza_ese_tamano": true
           },
           "ref_20pct": {

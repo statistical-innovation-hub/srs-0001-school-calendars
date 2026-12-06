@@ -2,131 +2,131 @@
   "placebo_vacaciones": {
     "por_var": {
       "l_CO": {
-        "beta": -0.0562,
-        "se": 0.0707,
-        "pct": -5.46,
-        "ci_lo_pct": -17.7,
-        "ci_hi_pct": 8.6,
-        "p": 0.427119
+        "beta": -0.055,
+        "se": 0.0642,
+        "pct": -5.35,
+        "ci_lo_pct": -16.54,
+        "ci_hi_pct": 7.34,
+        "p": 0.391411
       },
       "l_NO2": {
-        "beta": -0.0624,
-        "se": 0.0567,
-        "pct": -6.05,
-        "ci_lo_pct": -15.93,
-        "ci_hi_pct": 4.99,
-        "p": 0.27073
+        "beta": -0.0477,
+        "se": 0.0549,
+        "pct": -4.66,
+        "ci_lo_pct": -14.39,
+        "ci_hi_pct": 6.17,
+        "p": 0.384736
       },
       "l_O3": {
-        "beta": -0.1525,
-        "se": 0.1032,
-        "pct": -14.15,
-        "ci_lo_pct": -29.87,
-        "ci_hi_pct": 5.09,
-        "p": 0.139267
+        "beta": -0.0748,
+        "se": 0.0791,
+        "pct": -7.21,
+        "ci_lo_pct": -20.53,
+        "ci_hi_pct": 8.35,
+        "p": 0.343951
       },
       "l_PM10": {
-        "beta": 0.0416,
-        "se": 0.1033,
-        "pct": 4.24,
-        "ci_lo_pct": -14.86,
-        "ci_hi_pct": 27.63,
-        "p": 0.687386
+        "beta": 0.0667,
+        "se": 0.0927,
+        "pct": 6.9,
+        "ci_lo_pct": -10.87,
+        "ci_hi_pct": 28.2,
+        "p": 0.472063
       },
       "l_PM2.5": {
-        "beta": 0.114,
-        "se": 0.1174,
-        "pct": 12.07,
-        "ci_lo_pct": -10.96,
-        "ci_hi_pct": 41.06,
-        "p": 0.331492
+        "beta": 0.1011,
+        "se": 0.0865,
+        "pct": 10.64,
+        "ci_lo_pct": -6.62,
+        "ci_hi_pct": 31.09,
+        "p": 0.242656
       }
     },
-    "wald_chi2": 4.22,
-    "p_chi2": 0.517726,
-    "G_clusters": 26,
-    "n": 936,
+    "wald_chi2": 3.67,
+    "p_chi2": 0.5983,
+    "G_clusters": 35,
+    "n": 1272,
     "k": 18
   },
   "placebo_clases": {
     "por_var": {
       "l_CO": {
-        "beta": -0.0027,
-        "se": 0.054,
-        "pct": -0.27,
-        "ci_lo_pct": -10.29,
-        "ci_hi_pct": 10.87,
-        "p": 0.959901
+        "beta": -0.0054,
+        "se": 0.0477,
+        "pct": -0.54,
+        "ci_lo_pct": -9.41,
+        "ci_hi_pct": 9.2,
+        "p": 0.909632
       },
       "l_NO2": {
-        "beta": 0.0357,
-        "se": 0.0401,
-        "pct": 3.63,
-        "ci_lo_pct": -4.2,
-        "ci_hi_pct": 12.11,
-        "p": 0.37371
+        "beta": 0.0129,
+        "se": 0.037,
+        "pct": 1.3,
+        "ci_lo_pct": -5.79,
+        "ci_hi_pct": 8.92,
+        "p": 0.727167
       },
       "l_O3": {
-        "beta": -0.0122,
-        "se": 0.0523,
-        "pct": -1.22,
-        "ci_lo_pct": -10.83,
-        "ci_hi_pct": 9.44,
-        "p": 0.815011
+        "beta": -0.0432,
+        "se": 0.0445,
+        "pct": -4.23,
+        "ci_lo_pct": -12.22,
+        "ci_hi_pct": 4.5,
+        "p": 0.331407
       },
       "l_PM10": {
-        "beta": -0.0002,
-        "se": 0.0582,
-        "pct": -0.02,
-        "ci_lo_pct": -10.79,
-        "ci_hi_pct": 12.06,
-        "p": 0.997877
+        "beta": -0.0018,
+        "se": 0.0523,
+        "pct": -0.18,
+        "ci_lo_pct": -9.91,
+        "ci_hi_pct": 10.6,
+        "p": 0.972468
       },
       "l_PM2.5": {
-        "beta": -0.0366,
-        "se": 0.0532,
-        "pct": -3.59,
-        "ci_lo_pct": -13.14,
-        "ci_hi_pct": 7.0,
-        "p": 0.491635
+        "beta": -0.0251,
+        "se": 0.0441,
+        "pct": -2.48,
+        "ci_lo_pct": -10.56,
+        "ci_hi_pct": 6.33,
+        "p": 0.568746
       }
     },
-    "wald_chi2": 3.97,
-    "p_chi2": 0.55338,
-    "G_clusters": 114,
-    "n": 4536,
+    "wald_chi2": 2.62,
+    "p_chi2": 0.758018,
+    "G_clusters": 132,
+    "n": 5304,
     "k": 24
   },
   "loso": {
     "sin_CENTRO": {
-      "p_conjunto": 0.573497,
-      "CO_pct": 6.66,
-      "NO2_pct": 6.59
+      "p_conjunto": 0.283671,
+      "CO_pct": 7.53,
+      "NO2_pct": 9.82
     },
     "sin_NORESTE3": {
-      "p_conjunto": 0.711108,
-      "CO_pct": 4.26,
-      "NO2_pct": 6.92
+      "p_conjunto": 0.314294,
+      "CO_pct": 6.75,
+      "NO2_pct": 10.35
     },
     "sin_NOROESTE3": {
-      "p_conjunto": 0.469155,
-      "CO_pct": 7.3,
-      "NO2_pct": 7.11
+      "p_conjunto": 0.197889,
+      "CO_pct": 9.08,
+      "NO2_pct": 9.65
     },
     "sin_NORTE2": {
-      "p_conjunto": 0.639545,
-      "CO_pct": 5.67,
-      "NO2_pct": 7.08
+      "p_conjunto": 0.357353,
+      "CO_pct": 6.7,
+      "NO2_pct": 10.25
     },
     "sin_SUR": {
-      "p_conjunto": 0.635757,
-      "CO_pct": 6.41,
-      "NO2_pct": 5.85
+      "p_conjunto": 0.356457,
+      "CO_pct": 6.8,
+      "NO2_pct": 8.89
     },
     "sin_SUROESTE2": {
-      "p_conjunto": 0.703889,
-      "CO_pct": 5.38,
-      "NO2_pct": 6.78
+      "p_conjunto": 0.384413,
+      "CO_pct": 6.15,
+      "NO2_pct": 9.99
     }
   }
 }
